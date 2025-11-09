@@ -1,9 +1,10 @@
-using MOCIIP_Backend.Application.Common.Interfaces;
-using MOCIIP_Backend.Application.Common.Security;
-using MOCIIP_Backend.Domain.Entities;
 using FluentValidation;
+using NotificationManager.Application.Common.Interfaces;
+using NotificationManager.Application.Common.Security;
+using NotificationManager.Domain.Constants;
+using NotificationManager.Domain.Entities;
 
-namespace Microsoft.Extensions.DependencyInjection.Notifications.Commands.UpdateNotifications;
+namespace NotificationManager.Application.Notifications.Commands.UpdateNotifications;
 
 [Authorize(Policy = PermissionName.Notifications_Update)]
 public record UpdateNotificationsCommand : IRequest<string>

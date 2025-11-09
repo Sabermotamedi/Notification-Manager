@@ -1,11 +1,10 @@
-using MediatR;
-using MOCIIP_Backend.Application.Common.Interfaces;
-using MOCIIP_Backend.Application.Common.Models;
-using MOCIIP_Backend.Domain.Events;
-using MOCIIP_Backend.Domain.NotificationTokens;
 using FluentValidation;
+using NotificationManager.Application.Common.Interfaces;
+using NotificationManager.Application.Common.Models;
+using NotificationManager.Domain.Events;
+using NotificationManager.Domain.NotificationTokens;
 
-namespace MOCIIP_Backend.Application.Notifications.Commands.SendSMS;
+namespace NotificationManager.Application.Notifications.Commands.SendSMS;
 
 public record SendSMSCommand : IRequest<Result>
 {

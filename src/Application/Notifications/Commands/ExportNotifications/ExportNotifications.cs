@@ -1,9 +1,7 @@
-using System.Text.Json;
-using MOCIIP_Backend.Application.Common.Interfaces;
-using MOCIIP_Backend.Application.Notifications.Queries.GetAllNotifications;
-using MediatR;
+using NotificationManager.Application.Common.Interfaces;
+using NotificationManager.Application.Notifications.Queries.GetAllNotifications;
 
-namespace MOCIIP_Backend.Application.Notifications.Commands.ExportNotifications;
+namespace NotificationManager.Application.Notifications.Commands.ExportNotifications;
 
 public record ExportNotificationsCommand : IRequest<List<NotificationDto>>;
 

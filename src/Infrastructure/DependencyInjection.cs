@@ -3,6 +3,7 @@ using NotificationManager.Domain.Constants;
 using NotificationManager.Infrastructure.Data;
 using NotificationManager.Infrastructure.Data.Interceptors;
 using NotificationManager.Infrastructure.Identity;
+using NotificationManager.Infrastructure.Notification;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
@@ -39,6 +40,7 @@ public static class DependencyInjection
             .AddEntityFrameworkStores<ApplicationDbContext>();
 
         builder.Services.AddSingleton(TimeProvider.System);
+        builder.Services.AddSingleton<INotificationQueue, NotificationQueue>();
         builder.Services.AddTransient<IIdentityService, IdentityService>();
 
         builder.Services.AddAuthorization(options =>

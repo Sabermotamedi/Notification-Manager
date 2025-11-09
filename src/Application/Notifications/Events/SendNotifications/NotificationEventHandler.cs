@@ -1,11 +1,10 @@
 using System.Text.RegularExpressions;
-using MOCIIP_Backend.Application.Common.Interfaces;
-using MOCIIP_Backend.Domain.Events;
-using MOCIIP_Backend.Domain.NotificationTokens;
-using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.Extensions.Logging;
+using NotificationManager.Application.Common.Interfaces;
+using NotificationManager.Domain.Events;
+using NotificationManager.Domain.NotificationTokens;
 
-namespace Microsoft.Extensions.DependencyInjection.Notifications.Queries.SendNotifications;
+namespace NotificationManager.Application.Notifications.Events.SendNotifications;
 
 public class NotificationEventHandler : INotificationHandler<NotificationEvent>
 {

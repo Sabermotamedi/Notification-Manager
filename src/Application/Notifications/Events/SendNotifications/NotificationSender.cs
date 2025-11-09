@@ -1,7 +1,7 @@
-using MOCIIP_Backend.Application.Common.Interfaces;
-using MOCIIP_Backend.Domain.NotificationTokens;
+using NotificationManager.Application.Common.Interfaces;
+using NotificationManager.Domain.NotificationTokens;
 
-namespace Microsoft.Extensions.DependencyInjection.Notifications.Queries.SendNotifications;
+namespace NotificationManager.Application.Notifications.Events.SendNotifications;
 
 public class NotificationSender
 {

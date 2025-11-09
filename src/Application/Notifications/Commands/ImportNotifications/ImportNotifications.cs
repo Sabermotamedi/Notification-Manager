@@ -1,11 +1,9 @@
-using System.Text.Json;
-using MOCIIP_Backend.Application.Common.Interfaces;
-using MOCIIP_Backend.Domain.Entities;
-using MediatR;
-using MOCIIP_Backend.Application.Notifications.Queries.GetAllNotifications;
 using FluentValidation;
+using NotificationManager.Application.Common.Interfaces;
+using NotificationManager.Application.Notifications.Queries.GetAllNotifications;
+using NotificationManager.Domain.Entities;
 
-namespace MOCIIP_Backend.Application.Notifications.Commands.ImportNotifications;
+namespace NotificationManager.Application.Notifications.Commands.ImportNotifications;
 
 public record ImportNotificationsCommand : IRequest<int>
 {

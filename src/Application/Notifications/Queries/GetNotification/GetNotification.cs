@@ -1,8 +1,9 @@
-﻿using MOCIIP_Backend.Application.Common.Interfaces;
-using MOCIIP_Backend.Application.Common.Security;
-using MOCIIP_Backend.Domain.Entities;
+﻿using NotificationManager.Application.Common.Interfaces;
+using NotificationManager.Application.Common.Security;
+using NotificationManager.Domain.Constants;
+using NotificationManager.Domain.Entities;
 
-namespace MOCIIP_Backend.Application.Notifications.Queries.GetNotification;
+namespace NotificationManager.Application.Notifications.Queries.GetNotification;
 
 [Authorize(Policy = PermissionName.Notifications_GetNotification)]
 
