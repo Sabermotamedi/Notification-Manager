@@ -10,6 +10,218 @@
 
 import followIfLoginRedirect from './components/api-authorization/followIfLoginRedirect';
 
+export class NotificationsClient {
+    private http: { fetch(url: RequestInfo, init?: RequestInit): Promise<Response> };
+    private baseUrl: string;
+    protected jsonParseReviver: ((key: string, value: any) => any) | undefined = undefined;
+
+    constructor(baseUrl?: string, http?: { fetch(url: RequestInfo, init?: RequestInit): Promise<Response> }) {
+        this.http = http ? http : window as any;
+        this.baseUrl = baseUrl !== undefined && baseUrl !== null ? baseUrl : "";
+    }
+
+    postApiNotificationsList(request: NotificationListRequest): Promise<PaginatedListOfNotificationDto> {
+        let url_ = this.baseUrl + "/api/Notifications/list";
+        url_ = url_.replace(/[?&]$/, "");
+
+        const content_ = JSON.stringify(request);
+
+        let options_: RequestInit = {
+            body: content_,
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            }
+        };
+
+        return this.http.fetch(url_, options_).then((_response: Response) => {
+            return this.processPostApiNotificationsList(_response);
+        });
+    }
+
+    protected processPostApiNotificationsList(response: Response): Promise<PaginatedListOfNotificationDto> {
+        followIfLoginRedirect(response);
+        const status = response.status;
+        let _headers: any = {}; if (response.headers && response.headers.forEach) { response.headers.forEach((v: any, k: any) => _headers[k] = v); };
+        if (status === 200) {
+            return response.text().then((_responseText) => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            result200 = PaginatedListOfNotificationDto.fromJS(resultData200);
+            return result200;
+            });
+        } else if (status !== 200 && status !== 204) {
+            return response.text().then((_responseText) => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            });
+        }
+        return Promise.resolve<PaginatedListOfNotificationDto>(null as any);
+    }
+
+    getApiNotifications(id: number): Promise<GetNotificationDto> {
+        let url_ = this.baseUrl + "/api/Notifications/{id}";
+        if (id === undefined || id === null)
+            throw new Error("The parameter 'id' must be defined.");
+        url_ = url_.replace("{id}", encodeURIComponent("" + id));
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_: RequestInit = {
+            method: "GET",
+            headers: {
+                "Accept": "application/json"
+            }
+        };
+
+        return this.http.fetch(url_, options_).then((_response: Response) => {
+            return this.processGetApiNotifications(_response);
+        });
+    }
+
+    protected processGetApiNotifications(response: Response): Promise<GetNotificationDto> {
+        followIfLoginRedirect(response);
+        const status = response.status;
+        let _headers: any = {}; if (response.headers && response.headers.forEach) { response.headers.forEach((v: any, k: any) => _headers[k] = v); };
+        if (status === 200) {
+            return response.text().then((_responseText) => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            result200 = GetNotificationDto.fromJS(resultData200);
+            return result200;
+            });
+        } else if (status !== 200 && status !== 204) {
+            return response.text().then((_responseText) => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            });
+        }
+        return Promise.resolve<GetNotificationDto>(null as any);
+    }
+
+    putApiNotifications(id: number, command: UpdateNotificationsCommand): Promise<void> {
+        let url_ = this.baseUrl + "/api/Notifications/{id}";
+        if (id === undefined || id === null)
+            throw new Error("The parameter 'id' must be defined.");
+        url_ = url_.replace("{id}", encodeURIComponent("" + id));
+        url_ = url_.replace(/[?&]$/, "");
+
+        const content_ = JSON.stringify(command);
+
+        let options_: RequestInit = {
+            body: content_,
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json",
+            }
+        };
+
+        return this.http.fetch(url_, options_).then((_response: Response) => {
+            return this.processPutApiNotifications(_response);
+        });
+    }
+
+    protected processPutApiNotifications(response: Response): Promise<void> {
+        followIfLoginRedirect(response);
+        const status = response.status;
+        let _headers: any = {}; if (response.headers && response.headers.forEach) { response.headers.forEach((v: any, k: any) => _headers[k] = v); };
+        if (status === 204) {
+            return response.text().then((_responseText) => {
+            return;
+            });
+        } else if (status === 400) {
+            return response.text().then((_responseText) => {
+            return throwException("A server side error occurred.", status, _responseText, _headers);
+            });
+        } else if (status !== 200 && status !== 204) {
+            return response.text().then((_responseText) => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            });
+        }
+        return Promise.resolve<void>(null as any);
+    }
+
+    postApiNotificationsExport(): Promise<NotificationDto[]> {
+        let url_ = this.baseUrl + "/api/Notifications/export";
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_: RequestInit = {
+            method: "POST",
+            headers: {
+                "Accept": "application/json"
+            }
+        };
+
+        return this.http.fetch(url_, options_).then((_response: Response) => {
+            return this.processPostApiNotificationsExport(_response);
+        });
+    }
+
+    protected processPostApiNotificationsExport(response: Response): Promise<NotificationDto[]> {
+        followIfLoginRedirect(response);
+        const status = response.status;
+        let _headers: any = {}; if (response.headers && response.headers.forEach) { response.headers.forEach((v: any, k: any) => _headers[k] = v); };
+        if (status === 200) {
+            return response.text().then((_responseText) => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            if (Array.isArray(resultData200)) {
+                result200 = [] as any;
+                for (let item of resultData200)
+                    result200!.push(NotificationDto.fromJS(item));
+            }
+            else {
+                result200 = <any>null;
+            }
+            return result200;
+            });
+        } else if (status !== 200 && status !== 204) {
+            return response.text().then((_responseText) => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            });
+        }
+        return Promise.resolve<NotificationDto[]>(null as any);
+    }
+
+    postApiNotificationsImport(notifications: NotificationDto[]): Promise<number> {
+        let url_ = this.baseUrl + "/api/Notifications/import";
+        url_ = url_.replace(/[?&]$/, "");
+
+        const content_ = JSON.stringify(notifications);
+
+        let options_: RequestInit = {
+            body: content_,
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            }
+        };
+
+        return this.http.fetch(url_, options_).then((_response: Response) => {
+            return this.processPostApiNotificationsImport(_response);
+        });
+    }
+
+    protected processPostApiNotificationsImport(response: Response): Promise<number> {
+        followIfLoginRedirect(response);
+        const status = response.status;
+        let _headers: any = {}; if (response.headers && response.headers.forEach) { response.headers.forEach((v: any, k: any) => _headers[k] = v); };
+        if (status === 200) {
+            return response.text().then((_responseText) => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+                result200 = resultData200 !== undefined ? resultData200 : <any>null;
+    
+            return result200;
+            });
+        } else if (status !== 200 && status !== 204) {
+            return response.text().then((_responseText) => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            });
+        }
+        return Promise.resolve<number>(null as any);
+    }
+}
+
 export class TodoItemsClient {
     private http: { fetch(url: RequestInfo, init?: RequestInit): Promise<Response> };
     private baseUrl: string;
@@ -439,6 +651,318 @@ export class WeatherForecastsClient {
         }
         return Promise.resolve<WeatherForecast[]>(null as any);
     }
+}
+
+export class PaginatedListOfNotificationDto implements IPaginatedListOfNotificationDto {
+    items?: NotificationDto[];
+    pageNumber?: number;
+    totalPages?: number;
+    totalCount?: number;
+    hasPreviousPage?: boolean;
+    hasNextPage?: boolean;
+
+    constructor(data?: IPaginatedListOfNotificationDto) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (<any>this)[property] = (<any>data)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            if (Array.isArray(_data["items"])) {
+                this.items = [] as any;
+                for (let item of _data["items"])
+                    this.items!.push(NotificationDto.fromJS(item));
+            }
+            this.pageNumber = _data["pageNumber"];
+            this.totalPages = _data["totalPages"];
+            this.totalCount = _data["totalCount"];
+            this.hasPreviousPage = _data["hasPreviousPage"];
+            this.hasNextPage = _data["hasNextPage"];
+        }
+    }
+
+    static fromJS(data: any): PaginatedListOfNotificationDto {
+        data = typeof data === 'object' ? data : {};
+        let result = new PaginatedListOfNotificationDto();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        if (Array.isArray(this.items)) {
+            data["items"] = [];
+            for (let item of this.items)
+                data["items"].push(item.toJSON());
+        }
+        data["pageNumber"] = this.pageNumber;
+        data["totalPages"] = this.totalPages;
+        data["totalCount"] = this.totalCount;
+        data["hasPreviousPage"] = this.hasPreviousPage;
+        data["hasNextPage"] = this.hasNextPage;
+        return data;
+    }
+}
+
+export interface IPaginatedListOfNotificationDto {
+    items?: NotificationDto[];
+    pageNumber?: number;
+    totalPages?: number;
+    totalCount?: number;
+    hasPreviousPage?: boolean;
+    hasNextPage?: boolean;
+}
+
+export class NotificationDto implements INotificationDto {
+    id?: number;
+    alias?: string | undefined;
+    language?: string | undefined;
+    emailContent?: string | undefined;
+    smsContent?: string | undefined;
+    isActive?: boolean;
+    isSms?: boolean;
+    isEmail?: boolean;
+
+    constructor(data?: INotificationDto) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (<any>this)[property] = (<any>data)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.id = _data["id"];
+            this.alias = _data["alias"];
+            this.language = _data["language"];
+            this.emailContent = _data["emailContent"];
+            this.smsContent = _data["smsContent"];
+            this.isActive = _data["isActive"];
+            this.isSms = _data["isSms"];
+            this.isEmail = _data["isEmail"];
+        }
+    }
+
+    static fromJS(data: any): NotificationDto {
+        data = typeof data === 'object' ? data : {};
+        let result = new NotificationDto();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["id"] = this.id;
+        data["alias"] = this.alias;
+        data["language"] = this.language;
+        data["emailContent"] = this.emailContent;
+        data["smsContent"] = this.smsContent;
+        data["isActive"] = this.isActive;
+        data["isSms"] = this.isSms;
+        data["isEmail"] = this.isEmail;
+        return data;
+    }
+}
+
+export interface INotificationDto {
+    id?: number;
+    alias?: string | undefined;
+    language?: string | undefined;
+    emailContent?: string | undefined;
+    smsContent?: string | undefined;
+    isActive?: boolean;
+    isSms?: boolean;
+    isEmail?: boolean;
+}
+
+export class NotificationListRequest implements INotificationListRequest {
+    page?: number;
+    pageSize?: number;
+    alias?: string | undefined;
+    language?: string | undefined;
+
+    constructor(data?: INotificationListRequest) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (<any>this)[property] = (<any>data)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.page = _data["page"];
+            this.pageSize = _data["pageSize"];
+            this.alias = _data["alias"];
+            this.language = _data["language"];
+        }
+    }
+
+    static fromJS(data: any): NotificationListRequest {
+        data = typeof data === 'object' ? data : {};
+        let result = new NotificationListRequest();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["page"] = this.page;
+        data["pageSize"] = this.pageSize;
+        data["alias"] = this.alias;
+        data["language"] = this.language;
+        return data;
+    }
+}
+
+export interface INotificationListRequest {
+    page?: number;
+    pageSize?: number;
+    alias?: string | undefined;
+    language?: string | undefined;
+}
+
+export class GetNotificationDto implements IGetNotificationDto {
+    id?: number;
+    alias?: string | undefined;
+    language?: string | undefined;
+    emailContent?: string | undefined;
+    smsContent?: string | undefined;
+    isActive?: boolean;
+    isSms?: boolean;
+    isEmail?: boolean;
+    paramNames?: string[] | undefined;
+
+    constructor(data?: IGetNotificationDto) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (<any>this)[property] = (<any>data)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.id = _data["id"];
+            this.alias = _data["alias"];
+            this.language = _data["language"];
+            this.emailContent = _data["emailContent"];
+            this.smsContent = _data["smsContent"];
+            this.isActive = _data["isActive"];
+            this.isSms = _data["isSms"];
+            this.isEmail = _data["isEmail"];
+            if (Array.isArray(_data["paramNames"])) {
+                this.paramNames = [] as any;
+                for (let item of _data["paramNames"])
+                    this.paramNames!.push(item);
+            }
+        }
+    }
+
+    static fromJS(data: any): GetNotificationDto {
+        data = typeof data === 'object' ? data : {};
+        let result = new GetNotificationDto();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["id"] = this.id;
+        data["alias"] = this.alias;
+        data["language"] = this.language;
+        data["emailContent"] = this.emailContent;
+        data["smsContent"] = this.smsContent;
+        data["isActive"] = this.isActive;
+        data["isSms"] = this.isSms;
+        data["isEmail"] = this.isEmail;
+        if (Array.isArray(this.paramNames)) {
+            data["paramNames"] = [];
+            for (let item of this.paramNames)
+                data["paramNames"].push(item);
+        }
+        return data;
+    }
+}
+
+export interface IGetNotificationDto {
+    id?: number;
+    alias?: string | undefined;
+    language?: string | undefined;
+    emailContent?: string | undefined;
+    smsContent?: string | undefined;
+    isActive?: boolean;
+    isSms?: boolean;
+    isEmail?: boolean;
+    paramNames?: string[] | undefined;
+}
+
+export class UpdateNotificationsCommand implements IUpdateNotificationsCommand {
+    id?: number;
+    alias?: string | undefined;
+    emailContent?: string | undefined;
+    smsContent?: string | undefined;
+    isActive?: boolean;
+    isSms?: boolean;
+    isEmail?: boolean;
+
+    constructor(data?: IUpdateNotificationsCommand) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (<any>this)[property] = (<any>data)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.id = _data["id"];
+            this.alias = _data["alias"];
+            this.emailContent = _data["emailContent"];
+            this.smsContent = _data["smsContent"];
+            this.isActive = _data["isActive"];
+            this.isSms = _data["isSms"];
+            this.isEmail = _data["isEmail"];
+        }
+    }
+
+    static fromJS(data: any): UpdateNotificationsCommand {
+        data = typeof data === 'object' ? data : {};
+        let result = new UpdateNotificationsCommand();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["id"] = this.id;
+        data["alias"] = this.alias;
+        data["emailContent"] = this.emailContent;
+        data["smsContent"] = this.smsContent;
+        data["isActive"] = this.isActive;
+        data["isSms"] = this.isSms;
+        data["isEmail"] = this.isEmail;
+        return data;
+    }
+}
+
+export interface IUpdateNotificationsCommand {
+    id?: number;
+    alias?: string | undefined;
+    emailContent?: string | undefined;
+    smsContent?: string | undefined;
+    isActive?: boolean;
+    isSms?: boolean;
+    isEmail?: boolean;
 }
 
 export class PaginatedListOfTodoItemBriefDto implements IPaginatedListOfTodoItemBriefDto {

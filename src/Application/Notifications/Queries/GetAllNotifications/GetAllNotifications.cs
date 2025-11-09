@@ -9,10 +9,12 @@ namespace NotificationManager.Application.Notifications.Queries.GetAllNotificati
 
 [Authorize(Policy = PermissionName.Notifications_GetAll)]
 
- public record GetAllNotificationsQuery : IRequest<PaginatedList<NotificationDto>>
+public record GetAllNotificationsQuery : IRequest<PaginatedList<NotificationDto>>
 {
     public int PageNumber { get; init; } = 1;
     public int PageSize { get; init; } = 10;
+    public string? Alias { get; init; }
+    public string? Language { get; init; }
 }
 
 
@@ -35,8 +37,20 @@ public class GetAllNotificationsQueryHandler : IRequestHandler<GetAllNotificatio
 
     public async Task<PaginatedList<NotificationDto>> Handle(GetAllNotificationsQuery request, CancellationToken cancellationToken)
     {
-        return await _context.Messages
-            .OrderByDescending(m => m.Id) // or any ordering you prefer
+        var queryable = _context.Messages.AsQueryable();
+
+        if (!string.IsNullOrWhiteSpace(request.Alias))
+        {
+            queryable = queryable.Where(m => m.Alias != null && m.Alias.Contains(request.Alias));
+        }
+
+        if (!string.IsNullOrWhiteSpace(request.Language))
+        {
+            queryable = queryable.Where(m => m.Language == request.Language);
+        }
+
+        return await queryable
+            .OrderByDescending(m => m.Id)
             .ProjectTo<NotificationDto>(_mapper.ConfigurationProvider)
             .PaginatedListAsync(
                 pageNumber: request.PageNumber,
