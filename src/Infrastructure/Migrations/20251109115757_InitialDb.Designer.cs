@@ -12,7 +12,7 @@ using NotificationManager.Infrastructure.Data;
 namespace NotificationManager.Infrastructure.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20251109114646_InitialDb")]
+    [Migration("20251109115757_InitialDb")]
     partial class InitialDb
     {
         /// <inheritdoc />
